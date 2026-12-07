@@ -16,7 +16,8 @@ class EnglishEditionTests(unittest.TestCase):
 
     def test_demo_is_local_only(self):
         text = (ROOT / "docs/index.html").read_text(encoding="utf-8")
-        self.assertNotIn("https://", text.split("<script>", 1)[-1])
+        self.assertNotIn("https://", text)
+        self.assertNotIn("http://", text)
         self.assertIn("30 principles", text.lower())
 
 
